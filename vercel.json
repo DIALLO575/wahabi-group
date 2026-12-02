@@ -1,6 +1,18 @@
 {
   "cleanUrls": false,
   "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/activites/wahabi-fils/",
+      "destination": "/activites/wahabi-retail/",
+      "permanent": true
+    },
+    {
+      "source": "/activites/wahabi-fils",
+      "destination": "/activites/wahabi-retail/",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
