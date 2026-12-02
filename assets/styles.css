@@ -36,6 +36,9 @@
 @media(max-width:760px){
 .hero-image{background-image:image-set(url("/assets/media/hero-mobile-v1.avif") type("image/avif"),url("/assets/media/hero-mobile-v1.webp") type("image/webp"));background-position:center center}
 .vision-strip{background-image:linear-gradient(96deg,rgba(12,32,52,.98),rgba(22,44,66,.94)),image-set(url("/assets/media/hero-mobile-v1.avif") type("image/avif"),url("/assets/media/hero-mobile-v1.webp") type("image/webp"))}
+.activity-photo-trade,.trade-image{background-image:linear-gradient(90deg,#0d253740,#0d253710),image-set(url("/assets/media/trade-v1-mobile.avif") type("image/avif"),url("/assets/media/trade-v1.webp") type("image/webp"))}
+.activity-photo-shipping,.shipping-image{background-image:linear-gradient(90deg,#0d253740,#0d253710),image-set(url("/assets/media/shipping-v1-mobile.avif") type("image/avif"),url("/assets/media/shipping-v1.webp") type("image/webp"))}
+.about-visual-image{background:image-set(url("/assets/media/about-v1-mobile.avif") type("image/avif"),url("/assets/media/about-v1.webp") type("image/webp")) center/cover no-repeat}
 }
 }
 ::selection{background:#1A2B3C;color:#fff}
