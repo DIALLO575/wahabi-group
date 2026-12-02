@@ -21,6 +21,14 @@ See CONTENT_SOURCES.md. Images are editorial illustrative photography, **not** r
 
 Static project, root directory '.', no install/build command. Vercel Git integration to DIALLO575/wahabi-group.
 
+## SEO, sharing and error pages (2 December 2026)
+
+- `sitemap.xml` lists the eight public pages and `robots.txt` declares it.
+- Every page carries `rel="canonical"` to `https://wahabifils.com`, plus Open Graph and Twitter Card tags built around `assets/media/og-wahabi-group-1200x630.jpg` (1200×630, 114 KB).
+- JSON-LD: `Organization` on every page, `BreadcrumbList` on inner pages. No address, founder, revenue or headcount is asserted — only the documented email, country and sub-brand links.
+- A branded `404.html` replaces the Vercel default error page.
+- `vercel.json` returns `X-Robots-Tag: noindex, nofollow` when the request host is the preview domain `wahabi-group.vercel.app`, so only the custom domain remains indexable. A second Vercel project (DARVIL) needs the same rule for its own preview host once that host is known.
+
 ## Quality
 
 Test mobile menu, keyboard Escape, homepage links, activity status, email links, console errors and 320/375/768/1440px viewports. Avoid publishing new contact/social links without verifying ownership.
