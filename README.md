@@ -7,15 +7,22 @@ Premium editorial static site, in French, based on the first approved corporate 
 - / — institutional home
 - /groupe/ — identity, vision and principles
 - /activites/ — actual activity and project status
-- /activites/wahabi-fils/ — WAHABI & FILS (active commerce)
+- /activites/wahabi-retail/ — WAHABI RETAIL (active commerce)
 - /activites/darvil/ — DARVIL (in preparation)
 - /secteurs/ — active and exploratory sectors
 - /actualites/ — only documented updates
 - /contact/ — verified corporate email
 
+## Identity: WAHABI RETAIL (2 December 2026)
+
+The retail activity is presented as **WAHABI RETAIL** on the site, from `/activites/wahabi-retail/`. The previous wording was replaced everywhere it appeared as a brand name; the domain `wahabifils.com` is unchanged and nothing in the pages asserts a new legal entity or a completed transfer of ownership. Notion records the decision: *"Identité retenue pour l'activité boutiques ; transformation de marque à préparer"*.
+
+- `vercel.json` sends `/activites/wahabi-fils/` to `/activites/wahabi-retail/` with a permanent redirect, so old links and search results keep working and pass their signals to the new URL.
+- The logo is the founder's original artwork (`WAHABI_Retail_Logo_Complet_Original.png`, 1448×1086), cropped, converted to WebP with an alpha channel, and served at two sizes: 1000 px for the activity page and 246 px for the home card.
+
 ## Content and media safeguards
 
-See CONTENT_SOURCES.md. Images are editorial illustrative photography, **not** representations of company property. The group header emblem is cropped directly from the approved WAHABI GROUP artwork in Notion, and the group page shows the complete image. The other business logos come from Drive Work. Other business logos are authentic assets from Drive Work.
+See CONTENT_SOURCES.md. Images are editorial illustrative photography, **not** representations of company property. The group header emblem is cropped directly from the approved WAHABI GROUP artwork in Notion, and the group page shows the complete image. The WAHABI RETAIL and DARVIL logos are the brand originals supplied by the founder, converted to WebP without redrawing.
 
 ## Deployment
 
