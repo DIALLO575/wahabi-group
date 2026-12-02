@@ -1,62 +1,103 @@
-/* DARVIL compact directories — deliberately scoped to supplier and freight listings. */
-.catalog-main{background:#f5f7f7;min-height:65vh}
-.catalog-main .catalog-page-head{background:transparent;border:0;padding:38px 0 22px}
-.catalog-head-inner{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
-.catalog-main .catalog-page-head h1{font:800 clamp(2rem,3.35vw,3.1rem)/1.1 var(--sans);letter-spacing:-.052em;margin:8px 0 9px;color:#132f42}
-.catalog-main .catalog-page-head p{font-size:.83rem;line-height:1.4;color:#5a6e79;margin:0}
-.catalog-title-number{display:inline-flex;vertical-align:middle;justify-content:center;align-items:center;min-width:37px;height:28px;margin-left:4px;padding:0 7px;border:1px solid #cfdcdd;border-radius:7px;background:#e9efef;color:#44616f;font:800 .85rem/1 var(--sans);letter-spacing:0}
-.catalog-header-link{display:inline-flex;align-items:center;gap:12px;white-space:nowrap;border:1px solid #d0dcdf;border-radius:10px;padding:12px 15px;color:#23465a;background:white;font-size:.77rem;font-weight:800;transition:background .2s,transform .2s}
-.catalog-header-link:hover{background:#edf4f4;transform:translateY(-1px)}
-.catalog-header-link span{font-size:1.12rem;color:#a07e4f}
-.catalog-main .catalog-page-body{background:transparent;padding:0 0 62px}
-.catalog-panel{padding:15px 18px 14px;border:1px solid #e0e7e9;background:white;border-radius:14px;box-shadow:0 7px 24px rgba(16,45,61,.045)}
-.catalog-panel .directory-toolbar{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:12px;background:transparent}
-.catalog-panel .search-wrap{max-width:none;min-width:0;min-height:46px;border-radius:9px;border:1px solid #dce4e7;background:#f7f9f9;padding:0 14px;gap:9px}
-.catalog-panel .search-wrap:focus-within{border-color:#b69b78;box-shadow:0 0 0 3px #c6a16e24}
-.catalog-panel .search-wrap>span{font-size:1.25rem;line-height:1;color:#607985}
-.catalog-panel .search-wrap input{background:transparent;font-size:.83rem;height:44px}
-.catalog-panel .sort-wrap{font-size:.74rem;color:#657a82;gap:10px}
-.catalog-panel .sort-wrap select{border:1px solid #dce4e7;border-radius:9px;background:#fff;min-height:46px;padding:10px 12px;cursor:pointer;font-size:.78rem}
-.catalog-panel .filter-bar{gap:8px;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;margin-top:13px;padding:1px 0 4px;scrollbar-width:thin}
-.catalog-panel .filter-chip{flex:0 0 auto;min-height:35px;border-radius:999px;padding:7px 12px;font-weight:700;font-size:.71rem;background:#f8faf9;border-color:#e0e8e8;white-space:nowrap}
-.catalog-panel .filter-chip:hover{background:#eef3f3}
-.catalog-panel .filter-chip.active{background:#163a4e;border-color:#163a4e;color:white}
-.catalog-results-head{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 1px 12px}
-.catalog-results-head .directory-count{margin:0;font-size:.75rem;color:#314c5a}
-.catalog-results-head>span{font-size:.7rem;color:#5f7480;text-align:right}
-.catalog-main .catalog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
-.catalog-main .catalog-card{display:flex;min-width:0;border:1px solid #dfe7e8;border-radius:15px;background:#fff;overflow:hidden;box-shadow:0 2px 10px rgba(12,41,58,.035);transition:border-color .2s,box-shadow .2s,transform .2s}
-.catalog-main .catalog-card:hover{transform:translateY(-3px);border-color:#c3d1d5;box-shadow:0 15px 30px rgba(12,41,58,.09)}
-.catalog-main .catalog-card .supplier-card-link{display:flex;flex-direction:column;width:100%;height:100%}
-.catalog-main .catalog-card .supplier-card-top{padding:15px 17px 10px;min-height:77px;border:0;background:#fff}
-.catalog-main .catalog-card .supplier-logo{display:grid;place-items:center;width:51px;height:51px;border-radius:11px;font-size:.86rem;color:#d8c09e;background:#17384a;flex:0 0 auto}
-.catalog-main .catalog-card .supplier-logo.identity-logo{width:92px;min-width:92px;height:51px;border-radius:9px;background:#fff}
-.catalog-main .catalog-card .identity-logo img{padding:5px}
-.catalog-main .catalog-card .supplier-country{font-size:.65rem;line-height:1.4;letter-spacing:.03em;color:#5c707b;max-width:150px}
-.catalog-main .catalog-card .supplier-card-body{padding:3px 17px 16px;display:flex;flex-direction:column;flex:1;min-width:0}
-.catalog-main .catalog-card .catalog-type{font-size:.67rem;color:#886639;letter-spacing:.025em;font-weight:800}
-.catalog-main .catalog-card h3{font:800 1.13rem/1.35 var(--sans);letter-spacing:-.028em;color:#173448;margin:8px 0 9px;min-height:0;overflow-wrap:anywhere}
-.catalog-main .catalog-card .catalog-meta{gap:7px;margin:0;min-height:0;display:flex;align-items:center;flex-wrap:wrap}
-.catalog-main .catalog-card .catalog-location{font-size:.69rem;font-weight:700;color:#627987}
-.catalog-main .catalog-card .record-status{font-size:.62rem;line-height:1.3;font-weight:750;padding:5px 8px;border-radius:6px;white-space:normal}
-.catalog-main .catalog-card .catalog-products{display:flex;flex-wrap:wrap;align-content:flex-start;gap:6px;min-height:0;margin:14px 0 19px;flex:1}
-.catalog-main .catalog-card .fact-chip{display:inline-flex;font-size:.66rem;font-weight:700;padding:5px 8px;border-radius:6px;border:1px solid #e5ebec;background:#f6f8f8;color:#5c7280}
-.catalog-main .catalog-card .card-bottom{margin-top:auto;padding-top:12px;border-top:1px solid #edf1f2;font-size:.74rem;color:#204256}
-.catalog-main .catalog-card .card-arrow{display:grid;place-items:center;width:29px;height:29px;background:#eef3f2;color:#315464;border-radius:8px;font-size:1.05rem;transition:background .2s,transform .2s}
-.catalog-main .catalog-card:hover .card-arrow{background:#e8ded0;transform:translate(2px,-2px)}
-.catalog-main .catalog-disclaimer{margin:17px 1px 0;font-size:.7rem;line-height:1.55;color:#5f7480}
-.catalog-main .empty-state{border-radius:12px}
-.catalog-main .empty-state h3{margin-bottom:6px}
-@media(max-width:1000px){.catalog-main .catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:760px){.catalog-main .catalog-page-head{padding:26px 0 18px}.catalog-main .catalog-page-body{padding-bottom:44px}.catalog-head-inner{align-items:flex-start}.catalog-main .catalog-page-head h1{font-size:2.15rem}.catalog-header-link{padding:10px 12px}.catalog-main .catalog-card .supplier-card-top{min-height:74px}}
-@media(max-width:620px){.catalog-head-inner{display:block}.catalog-header-link{margin-top:14px}.catalog-panel{padding:12px}.catalog-panel .directory-toolbar{grid-template-columns:1fr;gap:10px}.catalog-panel .sort-wrap{justify-content:flex-end}.catalog-panel .sort-wrap select{min-width:145px;min-height:40px}.catalog-results-head>span{display:none}.catalog-main .catalog-grid{grid-template-columns:1fr;gap:11px}.catalog-main .catalog-card .supplier-card-top{padding:13px 15px 9px}.catalog-main .catalog-card .supplier-card-body{padding:3px 15px 14px}.catalog-main .catalog-card h3{font-size:1.09rem}.catalog-main .catalog-card .catalog-products{margin:10px 0 14px}.catalog-main .catalog-page-head p{font-size:.77rem}}
+/* DARVIL — editorial supplier and freight directories.
+   Design pass of 2 December 2026: the boxed card grid is replaced by a
+   single ruled list, so six records read as one catalogue instead of six
+   competing blocks. Scoped to the directory pages only. */
+
+.dir-main{background:#fff}
+.dir-head{padding:54px 0 36px}
+.dir-head-row{display:flex;align-items:flex-end;justify-content:space-between;gap:36px}
+.dir-head-copy{max-width:660px}
+.dir-head h1{font:800 clamp(2.2rem,3.6vw,3.2rem)/1.05 var(--sans);letter-spacing:-.052em;color:var(--ink);margin:10px 0 14px}
+.dir-total{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;min-width:34px;height:25px;margin-left:12px;padding:0 7px;border:1px solid #dfe6e7;border-radius:5px;font:700 .72rem/1 var(--sans);letter-spacing:.04em;color:#5c7480}
+.dir-head p{font-size:.92rem;line-height:1.62;color:#566b77;margin:0;max-width:54ch}
+.dir-cta{display:inline-flex;align-items:center;gap:10px;padding-bottom:5px;border-bottom:1px solid #c6a16e;font-size:.82rem;font-weight:800;color:#173a4e;text-decoration:none;white-space:nowrap;transition:color .18s}
+.dir-cta span{font-size:1.05rem;color:#886639}
+.dir-cta:hover{color:#886639}
+.dir-body{padding:0 0 78px}
+
+.dir-controls{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr) max-content;align-items:center;gap:30px;padding:0 0 14px;border-bottom:1px solid #e4eaec}
+.dir-search{display:flex;align-items:center;gap:9px;border-bottom:1px solid #cfdadd;padding-bottom:10px}
+.dir-search>span{font-size:1.15rem;line-height:1;color:#7b909b}
+.dir-search input{border:0;outline:0;background:transparent;width:100%;min-width:0;height:26px;font-family:var(--sans);font-size:.9rem;color:#173448}
+.dir-search input::placeholder{color:#7e929c}
+.dir-search:focus-within{border-color:#886639}
+.dir-chips{display:flex;gap:22px;min-width:0;overflow-x:auto;scrollbar-width:none}
+.dir-chips::-webkit-scrollbar{display:none}
+.dir-chip{flex:0 0 auto;background:none;border:0;border-bottom:2px solid transparent;padding:12px 0 10px;margin:0;font:700 .78rem/1.2 var(--sans);color:#5f7480;cursor:pointer;white-space:nowrap;transition:color .18s,border-color .18s}
+.dir-chip:hover{color:#132f42}
+.dir-chip.active{color:#132f42;border-bottom-color:#c6a16e}
+.dir-chip:focus-visible,.dir-cta:focus-visible,.dir-reset:focus-visible{outline:2px solid #886639;outline-offset:3px}
+.dir-sort{display:flex;align-items:center;gap:9px;font-size:.74rem;color:#6b818b;white-space:nowrap}
+.dir-sort select{border:0;border-bottom:1px solid #cfdadd;background:transparent;padding:8px 2px;font:700 .78rem var(--sans);color:#173448;cursor:pointer}
+.dir-sort select:focus-visible{outline:2px solid #886639;outline-offset:2px}
+
+.dir-meta{display:flex;align-items:baseline;justify-content:space-between;gap:18px;padding:17px 0 2px;font-size:.73rem;color:#5f7480}
+.dir-count{color:#314c5a;font-weight:700}
+
+.dir-list{counter-reset:dir}
+.dir-row{border-bottom:1px solid #e4eaec}
+.dir-row[hidden]{display:none}
+.dir-row-link{display:grid;grid-template-columns:38px 72px minmax(0,1fr) minmax(165px,235px) 30px;align-items:center;gap:24px;padding:24px 6px 24px 0;color:inherit;text-decoration:none;transition:background .18s ease}
+.dir-row-link::before{counter-increment:dir;content:counter(dir,decimal-leading-zero);font:italic 400 1rem/1 var(--serif);color:#a9b9c0}
+.dir-row-link:hover{background:#fbfcfc}
+.dir-row-link:focus-visible{outline:2px solid #886639;outline-offset:-2px}
+
+.dir-logo{display:grid;place-items:center;width:72px;height:48px;border:1px solid #e2e9ea;border-radius:8px;background:#fff;font:500 .95rem/1 var(--serif);letter-spacing:.03em;color:#3c5a68}
+.dir-logo.identity-logo img{width:100%;height:100%;padding:7px 8px;object-fit:contain}
+
+.dir-copy{display:grid;gap:5px;min-width:0}
+.dir-type{font-size:.66rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:#886639}
+.dir-name{font:700 1.42rem/1.22 var(--sans);letter-spacing:-.03em;color:#132f42;margin:0;overflow-wrap:anywhere}
+.dir-products{font-size:.84rem;line-height:1.45;color:#5f7480}
+
+.dir-side{display:grid;gap:7px;justify-items:end;text-align:right;min-width:0}
+.dir-city{font-size:.74rem;font-weight:700;color:#4f6a76}
+.dir-status{display:inline-flex;align-items:center;gap:7px;padding:0;border-radius:0;background:none;font-size:.72rem;font-weight:700;line-height:1.35;color:#4a6572;white-space:normal}
+.dir-status::before{content:"";flex:0 0 auto;width:6px;height:6px;border-radius:50%;background:#93a7af}
+.dir-status.record-documented::before{background:#3d8a63}
+.dir-status.record-history::before,.dir-status.record-review::before{background:#b3823f}
+.dir-status.record-inactive::before{background:#b25b5b}
+
+.dir-arrow{display:grid;place-items:center;width:30px;height:30px;font-size:1.05rem;color:#7e929c;transition:transform .18s,color .18s}
+.dir-row-link:hover .dir-arrow{transform:translate(3px,-3px);color:#132f42}
+
+.dir-empty{padding:48px 0;border-bottom:1px solid #e4eaec}
+.dir-empty h3{font:700 1.15rem/1.3 var(--sans);color:#132f42;margin:0 0 6px}
+.dir-empty p{font-size:.85rem;color:#5f7480;margin:0 0 18px}
+.dir-reset{background:none;border:1px solid #cfdadd;padding:11px 15px;font:700 .78rem var(--sans);color:#173448;cursor:pointer;transition:background .18s}
+.dir-reset:hover{background:#f2f5f5}
+
+.dir-note{margin:22px 0 0;max-width:70ch;font-size:.73rem;line-height:1.6;color:#5f7480}
 
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-/* Mobile legibility floor: micro-labels stay >=12px on small screens only. */
+
+@media(max-width:980px){
+  .dir-controls{grid-template-columns:1fr max-content;gap:16px 24px}
+  .dir-search{grid-column:1/-1}
+  .dir-sort{justify-self:end}
+}
 @media(max-width:760px){
-  .catalog-main .catalog-card .supplier-country,.catalog-main .catalog-card .catalog-type,
-  .catalog-main .catalog-card .record-status,.catalog-main .catalog-card .fact-chip,
-  .catalog-main .catalog-card .card-bottom,.catalog-main .catalog-card .catalog-location,
-  .catalog-main .catalog-disclaimer,.catalog-panel .filter-chip,.catalog-panel .sort-wrap,
-  .catalog-results-head>span{font-size:.75rem}
+  .dir-controls{grid-template-columns:1fr;gap:10px}
+  .dir-chips{padding-right:2px;-webkit-mask-image:linear-gradient(to right,#000 90%,transparent);mask-image:linear-gradient(to right,#000 90%,transparent)}
+  .dir-sort{justify-self:start;padding-top:6px}
+  .dir-head{padding:36px 0 26px}
+  .dir-head-row{display:block}
+  .dir-head h1{font-size:2.1rem;margin:8px 0 12px}
+  .dir-cta{margin-top:18px}
+  .dir-body{padding-bottom:52px}
+  .dir-row-link{grid-template-columns:58px minmax(0,1fr) 28px;grid-template-areas:"logo copy arrow" "side side side";gap:8px 16px;padding:20px 0}
+  .dir-row-link::before{display:none}
+  .dir-logo{grid-area:logo;align-self:start;width:58px;height:40px;font-size:.85rem}
+  .dir-logo.identity-logo img{padding:5px 6px}
+  .dir-copy{grid-area:copy}
+  .dir-side{grid-area:side;display:grid;justify-items:start;gap:6px;padding-left:82px;text-align:left}
+  .dir-arrow{grid-area:arrow;align-self:start}
+  .dir-name{font-size:1.2rem}
+  .dir-meta{padding-top:14px}
+  .dir-meta>span:last-child{display:none}
+  /* legibility floor: micro-copy stays at 12px on small screens only */
+  .dir-type,.dir-products,.dir-city,.dir-status,.dir-note,.dir-meta,.dir-chip,.dir-sort,.dir-sort select,.dir-cta{font-size:.75rem}
+}
+@media(max-width:520px){
+  .dir-chips{gap:18px}
 }
