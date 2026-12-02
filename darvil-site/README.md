@@ -25,8 +25,8 @@ Content and publication approval required before treating this as an active comm
 
 Logo URLs taken from company-owned sites, used only as nominative identifiers. Logos are displayed on relevant supplier cards and detail pages; not endorsements or partnership validation.
 
-- HANBON: https://www.hanbontools.com/aboutus.html — https://iororwxhlmmolq5m-static.micyjz.com/cloud/poBpnKklloSRqlpkiqnkkp/logo.png (source-owned image)
-- HBAPOS / HBA Intelligent Technology: https://hbapos.com/ — https://hbapos.com/wp-content/uploads/2026/03/hba-logo.png (source-owned image)
+- HANBON: https://www.hanbontools.com/aboutus.html — the only logo published by the company is white lettering on transparency, invisible on the white identity card. No recoloured or altered mark is used; the initials monogram (`HB`) is kept instead, consistent with the three other suppliers without a usable logo.
+- HBAPOS / HBA Intelligent Technology: https://hbapos.com/
 - Million Plastics / Linyi Million Plastic Products: https://milliontarpaulin.com/ — https://ecdn6.globalso.com/upload/p/997/image_other/2026-02/logo1.png (source-owned image; company identity also corroborated by industry directory)
 
 Media7 Cargo: Media7plus visual mark (white stylized 7 in orange circle) shown on the group store https://media7engros.com/. Founder confirmed Media7 Cargo and Media7plus belong to the same group on 2026-11-13. Asset displayed by reference: https://cdn3.take.app/media/cmbat1fc9000604js4wmaegti.jpeg?width=640. Treat as group identity, not a cargo-specific certification or proof of delivery performance. The old media7cargo.com site currently renders Not Found; the carrier profile links to the group's retail store with an accurate label.
@@ -34,3 +34,5 @@ Media7 Cargo: Media7plus visual mark (white stylized 7 in orange circle) shown o
 Unconfirmed/not found: Zhongshan Dashunda, Linyi Xinda, Guangzhou Rising, Mame Cargo, JFK Cargo. Keep their initials instead of substituting an unrelated brand or an unverified third-party logo. No logos found in the searched work/personal Drive image filenames or linked Notion image fields. A historical JFK poster exists in Notion but contains personal phone numbers and is not appropriate to publish unedited.
 
 Implementation: direct official-site assets (not self-hosted yet), lazy loaded with a fallback monogram if the source URL stops working. For robust long-term hosting, request a high-quality logo file from the supplier or secure a verified source file suitable for storing locally.
+
+Updated 2 December 2026: the three remaining marks (HBA, Million Plastics, Media7) are now self-hosted as optimised WebP in `assets/logos/` — no DARVIL page loads an image from a third-party domain any more, which removes three availability and privacy dependencies. HANBON is rendered as its initials monogram.
