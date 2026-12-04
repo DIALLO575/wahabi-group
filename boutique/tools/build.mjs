@@ -5,6 +5,7 @@
 
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -22,6 +23,13 @@ const money = (p) => (p.price == null || p.price === '')
 const BASE = String(site.basePath || '').replace(/\/$/, '');
 const route = (path) => BASE + (path === '/' ? '/' : path);
 const productPath = (slug) => route(`/produit/${slug}/`);
+const assetVersion = (value) => createHash('sha256').update(value).digest('hex').slice(0, 12);
+const dataScript = '/* Généré par tools/build.mjs — ne pas modifier à la main. */\n' +
+  'window.SITE = ' + JSON.stringify(site, null, 2) + ';\n' +
+  'window.CATALOG = ' + JSON.stringify(catalog, null, 2) + ';\n';
+const styleUrl = route('/assets/css/store.css') + '?v=' + assetVersion(readFileSync(join(ROOT, 'assets/css/store.css')));
+const scriptUrl = route('/assets/js/store.js') + '?v=' + assetVersion(readFileSync(join(ROOT, 'assets/js/store.js')));
+const dataUrl = route('/assets/js/catalog-data.js') + '?v=' + assetVersion(dataScript);
 const abs = (path) => new URL(path, new URL(site.url).origin).href;
 
 const write = (rel, content) => {
@@ -85,8 +93,8 @@ const footer = () => `
     </div>
   </div>
 </footer>
-<script src="${route('/assets/js/catalog-data.js')}"></script>
-<script src="${route('/assets/js/store.js')}"></script>`;
+<script src="${dataUrl}"></script>
+<script src="${scriptUrl}"></script>`;
 
 const layout = ({ title, description, path, active, body, jsonld = [] }) => `<!doctype html>
 <html lang="fr">
@@ -107,10 +115,10 @@ const layout = ({ title, description, path, active, body, jsonld = [] }) => `<!d
 <link rel="icon" type="image/webp" href="${route('/assets/img/logo-wahabi-retail-246.webp')}">
 <link rel="preload" href="${route('/assets/fonts/playfair-latin-var.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${route('/assets/fonts/manrope-latin-var.woff2')}" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${route('/assets/css/store.css')}">
+<link rel="stylesheet" href="${styleUrl}">
 ${jsonld.map((obj) => `<script type="application/ld+json">${JSON.stringify(obj)}</script>`).join('\n')}
 </head>
-<body>
+<body class="store-${esc(active)}">
 ${header(active)}
 <main id="contenu">
 ${body}
@@ -289,7 +297,7 @@ const boutiqueBody = `
   <div class="shell">
     <span class="eyebrow">Catalogue</span>
     <h1>Boutique <span class="count" aria-label="${catalog.products.length} produits">${String(catalog.products.length).padStart(2, '0')}</span></h1>
-    <p>Références disponibles sur demande. Prix et disponibilités confirmés avant toute commande.</p>
+    <p>Prix et disponibilité confirmés par devis.</p>
   </div>
 </section>
 
@@ -492,10 +500,7 @@ write('panier/index.html', layout({
 
 /* ---------- données client ---------- */
 
-write('assets/js/catalog-data.js',
-  '/* Généré par tools/build.mjs — ne pas modifier à la main. */\n' +
-  'window.SITE = ' + JSON.stringify(site, null, 2) + ';\n' +
-  'window.CATALOG = ' + JSON.stringify(catalog, null, 2) + ';\n');
+write('assets/js/catalog-data.js', dataScript);
 
 /* ---------- sitemap + robots ---------- */
 
