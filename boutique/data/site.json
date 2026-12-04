@@ -1,0 +1,14 @@
+{
+  "name": "WAHABI RETAIL",
+  "tagline": "Boutique en ligne — WAHABI RETAIL",
+  "url": "https://wahabifils.com/boutique/",
+  "email": "contact@wahabifils.com",
+  "whatsapp": "224614095400",
+  "currency": "GNF",
+  "currencyLabel": "GNF",
+  "demo": true,
+  "demoNotice": "Catalogue de démonstration : produits de référence, prix et disponibilités à confirmer.",
+  "deliveryNote": "Retrait à Conakry ou livraison à convenir après confirmation de la commande.",
+  "orderNote": "Aucun paiement n'est encaissé sur ce site. Votre demande est transmise pour confirmation.",
+  "basePath": "/boutique"
+}
