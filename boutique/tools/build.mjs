@@ -123,9 +123,7 @@ const plate = (product, compact = true) => {
   const tone = product.visual?.tone || 'green';
   const initial = product.visual?.initial || product.name.slice(0, 2).toUpperCase();
   return `<div class="plate${compact ? ' plate-compact' : ''}" data-tone="${esc(tone)}">
-      <span class="plate-initial" aria-hidden="true">${esc(initial)}</span>${compact ? '' : `
-      <span class="plate-label">Visuel à venir</span>
-      <span class="plate-brand">${esc(site.name)}</span>`}
+      <span class="plate-initial" aria-hidden="true">${esc(initial)}</span><span class="plate-label">Photo à venir</span>
     </div>`;
 };
 
@@ -138,42 +136,34 @@ const card = (product) => `
     <span class="cat">${esc(catLabel(product.category))}</span>
     <h3><a href="${productPath(product.slug)}">${esc(product.name)}</a></h3>
     <span class="price">${esc(money(product))}</span>
-    <span class="origin">${esc(product.origin || '')}</span>
+    ${product.origin ? `<span class="origin">${esc(product.origin)}</span>` : ''}
+    <button type="button" class="store-quick-add" data-quick-add="${esc(product.slug)}" aria-label="Ajouter ${esc(product.name)} au panier" hidden>+ Ajouter</button>
   </div>
 </article>`;
 
 /* ---------- home ---------- */
 
 const featured = catalog.products.filter((p) => p.featured).slice(0, 6);
-const heroProducts = featured.slice(0, 3);
+
 
 const homeBody = `
 <section class="hero">
   <div class="shell hero-inner">
     <div>
       <span class="eyebrow">${esc(site.name)} · boutique en ligne</span>
-      <h1>Des produits choisis pour <em>votre commerce.</em></h1>
-      <p class="lede">Outillage, équipements de caisse, agencement et froid : une sélection de références pour les commerces et les ateliers. Composez votre demande, nous confirmons le prix et la disponibilité.</p>
+      <h1>Le bon matériel.<br><em>Au bon endroit.</em></h1>
+      <p class="lede">Quincaillerie, électricité, éclairage et finitions à Limania, Sangarédi. Composez votre panier et demandez un devis avant de commander.</p>
       <div class="hero-actions">
         <a class="button" href="${route('/catalogue/')}">Voir la boutique <span aria-hidden="true">→</span></a>
         <a class="button button-ghost" href="#commander">Comment commander</a>
       </div>
       <div class="hero-meta">
-        <span>Chine → Guinée</span>
+        <span>Limania · Sangarédi</span>
         <span>Commande par WhatsApp</span>
         <span>Conseil avant achat</span>
       </div>
     </div>
-    <div class="hero-art">
-      ${heroProducts.slice(0, 1).map((p) => `<a class="hero-card" href="${productPath(p.slug)}">
-        ${plate(p, true)}
-        <span class="hero-card-body">
-          <span class="cat">${esc(catLabel(p.category))}</span>
-          <strong>${esc(p.name)}</strong>
-          <span>${esc(money(p))} · voir la fiche</span>
-        </span>
-      </a>`).join('')}
-    </div>
+    <figure class="hero-art"><img src="${route('/assets/img/kamsar-ambiance-v1.webp')}" alt="" width="1260" height="840" fetchpriority="high"><figcaption>Visuel d’ambiance · Illustration</figcaption></figure>
   </div>
 </section>
 
@@ -240,7 +230,7 @@ const homeBody = `
       <div class="step">
         <span>02</span>
         <h3>Envoyez</h3>
-        <p>Votre demande part sur WhatsApp, avec les quantités déjà remplies.</p>
+        <p>Votre panier prépare un message WhatsApp. Vérifiez les quantités avant de l’envoyer.</p>
       </div>
       <div class="step">
         <span>03</span>
@@ -284,8 +274,8 @@ const homeJsonLd = [
 ];
 
 write('index.html', layout({
-  title: `${site.name} — Boutique en ligne | Outillage, agencement, froid`,
-  description: 'Boutique en ligne WAHABI RETAIL : outillage, équipements de caisse, agencement commercial et réfrigération. Demande de commande par WhatsApp, prix confirmés avant achat.',
+  title: `${site.name} — Boutique en ligne à Sangarédi`,
+  description: 'WAHABI RETAIL à Sangarédi : quincaillerie, électricité et éclairage. Choisissez vos articles et demandez un devis sur WhatsApp.',
   path: route('/'),
   active: 'home',
   body: homeBody,
@@ -331,7 +321,7 @@ const boutiqueBody = `
       <span>Prix sur demande · confirmation avant commande</span>
     </div>
     <h2 class="sr-only">Produits</h2>
-    <div class="product-grid" data-grid style="margin-top:34px">
+    <div class="product-grid" data-grid>
       ${catalog.products.map(card).join('\n      ')}
     </div>
     <div class="empty" data-empty hidden>
@@ -339,7 +329,7 @@ const boutiqueBody = `
       <p>Essayez un autre mot-clé ou une autre catégorie.</p>
       <button type="button" class="button button-ghost" data-reset>Effacer les filtres</button>
     </div>
-    <p class="catalog-note">${esc(site.demoNotice)} Les visuels sont provisoires : les photos réelles seront ajoutées à réception.</p>
+    <p class="catalog-note">Les fiches sans photo produit sont signalées. Prix et disponibilités à confirmer sur devis.</p>
   </div>
 </section>`;
 
@@ -358,7 +348,7 @@ const boutiqueJsonLd = [{
 
 write('catalogue/index.html', layout({
   title: `Boutique — ${site.name} | Catalogue produits`,
-  description: 'Catalogue WAHABI RETAIL : outillage, équipements commerciaux, agencement, réfrigération et quincaillerie. Recherchez, filtrez et demandez un prix.',
+  description: 'Catalogue WAHABI RETAIL : électricité, quincaillerie, éclairage, peinture et plomberie. Recherchez, filtrez et demandez votre devis.',
   path: route('/catalogue/'),
   active: 'boutique',
   body: boutiqueBody,
@@ -404,7 +394,7 @@ for (const product of catalog.products) {
         <button type="button" data-qty-step="1" aria-label="Augmenter la quantité">+</button>
       </div>
       <button type="button" class="button" data-add>Ajouter au panier</button>
-      <button type="button" class="button button-amber" data-buy-now>Commander</button>
+      <button type="button" class="button button-amber" data-buy-now>Demander un devis</button>
     </div>
 
     <div class="product-actions">
@@ -413,8 +403,8 @@ for (const product of catalog.products) {
     </div>
 
     <dl class="product-facts">
-      <div class="fact"><dt>Fournisseur</dt><dd>${esc(product.supplier)}</dd></div>
-      <div class="fact"><dt>Origine</dt><dd>${esc(product.origin)}</dd></div>
+      ${product.supplier ? `<div class="fact"><dt>Fournisseur</dt><dd>${esc(product.supplier)}</dd></div>` : ''}
+      ${product.origin ? `<div class="fact"><dt>Origine</dt><dd>${esc(product.origin)}</dd></div>` : ''}
       <div class="fact"><dt>Conditionnement</dt><dd>${esc(product.unit)}</dd></div>
       <div class="fact"><dt>Commande minimum</dt><dd>${product.moq ? esc(product.moq + ' ' + product.unit) : 'À confirmer'}</dd></div>
       <div class="fact"><dt>Prix</dt><dd>${esc(money(product))}</dd></div>
@@ -484,7 +474,7 @@ const cartBody = `
       <div class="summary-row" style="margin-top:18px"><span>Articles</span><strong><span data-cart-lines>0</span></strong></div>
       <div class="summary-row"><span>Prix</span><strong>Sur demande</strong></div>
       <div class="summary-row"><span>Livraison</span><strong>À convenir</strong></div>
-      <a class="button button-block" data-order href="mailto:${esc(site.email)}?subject=${encodeURIComponent('Commande ' + site.name)}">Commander</a>
+      <a class="button button-block" data-order href="mailto:${esc(site.email)}?subject=${encodeURIComponent('Commande ' + site.name)}">Demander un devis</a>
       <button type="button" class="button button-ghost button-block" data-clear style="margin-top:10px">Vider le panier</button>
       <div class="notice" data-channel-note></div>
     </aside>

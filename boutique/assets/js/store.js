@@ -174,7 +174,7 @@
     var cls = 'plate' + (opts.compact ? ' plate-compact' : '');
     return '<div class="' + cls + '" data-tone="' + esc(tone) + '">' +
       '<span class="plate-initial" aria-hidden="true">' + esc(initial) + '</span>' +
-      (opts.compact ? '' : '<span class="plate-label">Visuel à venir</span><span class="plate-brand">' + esc(SITE.name || 'WAHABI RETAIL') + '</span>') +
+      '<span class="plate-label">Photo à venir</span>' +
       '</div>';
   }
 
@@ -187,12 +187,22 @@
         '<span class="cat">' + esc(categoryLabel(product.category)) + '</span>' +
         '<h3><a href="' + esc(productUrl(product.slug)) + '">' + esc(product.name) + '</a></h3>' +
         '<span class="price">' + esc(formatPrice(product)) + '</span>' +
-        '<span class="origin">' + esc(product.origin || '') + '</span>' +
+        (product.origin ? '<span class="origin">' + esc(product.origin) + '</span>' : '') +
+        '<button type="button" class="store-quick-add" data-quick-add="' + esc(product.slug) + '" aria-label="Ajouter ' + esc(product.name) + ' au panier">+ Ajouter</button>' +
       '</div>' +
     '</article>';
   }
 
   /* ---------- catalogue ---------- */
+
+  document.addEventListener('click', function (event) {
+    var button = event.target.closest('[data-quick-add]');
+    if (!button) return;
+    var slug = button.getAttribute('data-quick-add');
+    var product = productBySlug(slug);
+    if (product && addToCart(slug, 1)) toast(product.name + ' ajouté au panier.', route('/panier/'), 'Voir le panier');
+  });
+  $$('[data-quick-add]').forEach(function (button) { button.hidden = false; });
 
   function initCatalog() {
     var root = $('[data-catalog]');
@@ -211,12 +221,13 @@
     if (params.get('q')) { state.q = params.get('q'); if (search) search.value = state.q; }
     if (params.get('tri')) state.sort = params.get('tri');
 
+    function normalizeSearch(value) { return value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+
     function matches(product) {
       if (state.cat !== 'all' && product.category !== state.cat) return false;
       if (!state.q) return true;
-      var hay = [product.name, product.summary, product.description, categoryLabel(product.category), product.supplier, product.origin]
-        .join(' ').toLowerCase();
-      return state.q.toLowerCase().split(/\s+/).filter(Boolean).every(function (word) {
+      var hay = normalizeSearch([product.name, product.summary, product.description, categoryLabel(product.category), product.supplier, product.origin].join(' '));
+      return normalizeSearch(state.q).split(/\s+/).filter(Boolean).every(function (word) {
         return hay.indexOf(word) !== -1;
       });
     }
