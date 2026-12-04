@@ -3,6 +3,19 @@
   "trailingSlash": true,
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": {
+            "eq": "shop.wahabifils.com"
+          }
+        }
+      ],
+      "destination": "/boutique/",
+      "permanent": false
+    },
+    {
       "source": "/activites/wahabi-fils/",
       "destination": "/activites/wahabi-retail/",
       "permanent": true
